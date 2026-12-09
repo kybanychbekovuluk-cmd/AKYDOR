@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://7x52akv1smxb"]
+
+[ext_resource type="Script" uid="uid://cmrb5esafjlw0" path="res://scripts/corridor/corridor.gd" id="1_root"]
+[ext_resource type="Script" uid="uid://crtx4joknw8ca" path="res://scripts/corridor/corridor_geometry.gd" id="2_geom"]
+[ext_resource type="Script" uid="uid://gpt1lsww8od7" path="res://scripts/corridor/corridor_audio.gd" id="3_audio"]
+[ext_resource type="Script" uid="uid://cjl7jb5ibgwc8" path="res://scripts/corridor/corridor_events.gd" id="4_events"]
+[ext_resource type="Script" uid="uid://bef4w1arc4e04" path="res://scripts/player.gd" id="5_player"]
+
+[sub_resource type="Environment" id="Environment_corridor"]
+background_mode = 1
+background_color = Color(0.012, 0.014, 0.019, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.17, 0.2, 0.27, 1)
+ambient_light_energy = 0.55
+tonemap_mode = 3
+tonemap_exposure = 1.05
+ssao_enabled = true
+ssao_radius = 1.15
+ssao_intensity = 1.6
+ssao_power = 1.5
+ssao_detail = 0.4
+ssao_horizon = 0.06
+glow_enabled = true
+glow_normalized = true
+glow_intensity = 0.35
+glow_bloom = 0.08
+glow_hdr_threshold = 0.95
+glow_blend_mode = 1
+fog_enabled = true
+fog_light_color = Color(0.2, 0.23, 0.3, 1)
+fog_density = 0.022
+fog_sky_affect = 0.0
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.014
+volumetric_fog_albedo = Color(0.55, 0.6, 0.68, 1)
+volumetric_fog_length = 48.0
+adjustment_enabled = true
+adjustment_contrast = 1.14
+adjustment_saturation = 0.90
+adjustment_brightness = 1.02
+
+[node name="Corridor" type="Node3D" unique_id=1349588997]
+script = ExtResource("1_root")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=236280603]
+environment = SubResource("Environment_corridor")
+
+[node name="Geometry" type="Node3D" parent="." unique_id=1931170177]
+script = ExtResource("2_geom")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1593905097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -2)
+script = ExtResource("5_player")
+
+[node name="Audio" type="Node3D" parent="." unique_id=1694527997]
+script = ExtResource("3_audio")
+
+[node name="Events" type="Node3D" parent="." unique_id=1033918027]
+script = ExtResource("4_events")

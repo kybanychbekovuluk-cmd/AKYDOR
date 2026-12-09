@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://774s0g35sxch"]
+
+[ext_resource type="Script" uid="uid://e5a12kjljrxr" path="res://tests/collision_test.gd" id="1_coll"]
+
+[node name="CollisionTest" type="Node" unique_id=1481527670]
+script = ExtResource("1_coll")
