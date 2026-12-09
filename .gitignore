@@ -4,3 +4,5 @@
 
 # Summer Engine local-only state (SummerGit, caches, locks)
 .summer/local/
+addons/ziva_agent/zivacode/macos/zivacode
+addons/ziva_agent/zivacode/macos/zivacode
